@@ -1,0 +1,5 @@
+# Private visual references and assets
+
+The user may supply `Reference/` (design inspiration) and `Assets/` (original/authorized source images, characters, marks or media). Those folders are local and gitignored. Inspect available relevant references before design; do not claim to have seen missing files. Learn layout, palette, hierarchy, texture and visual treatment rather than cloning artwork or copying caption voice. Exact font identity cannot be assumed from a raster image.
+
+Choose an appropriate subject: an original photograph, specific physical metaphor, useful vector graphic, expressive character, or relevant product imagery. If using an original character, vary action, pose, emotion and props while keeping identity coherent. No mandatory character or product logo. Establish asset rights; avoid implying endorsement. Preserve originals and verify image file handoff before editing. Record provenance. For exact charts and diagram labels, favor editable vectors or code rather than generative text.
