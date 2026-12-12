@@ -136,16 +136,35 @@ These folders are excluded by `.gitignore`. Only use material you are authorized
 - [ ] Add your own visual references and authorized assets if you want a consistent personal design style.
 - [ ] Give the agent a brief using section 5 and check that the deliverables appear under `Posts/<Post Title>/`.
 
-You can ask your coding agent to check the setup for you:
+### Copy-paste setup prompt (Codex or Claude Code)
+
+Open the cloned repository as your workspace and paste this prompt once. It initializes the local folder structure and checks the workflow without generating a test post or changing the included rules:
 
 ```text
-Read AGENTS.md, workflow.md and rules/index.md. Check whether the approved
-writing and motion skills and relevant local rendering tools are available.
-Check Reference/ and Assets/ for my visual material. Report missing items,
-create the three local folders if needed, and ask before installing any
-dependencies or skills. Keep the included production workflow unchanged.
-Use only free local rendering and no paid external APIs.
+Set up ContentFactory in this cloned repository.
+
+1. Read README.md, AGENTS.md, workflow.md and rules/index.md.
+2. From the repository root, create Reference/, Assets/ and Posts/ if
+   they do not already exist. Preserve all existing files and folders.
+   Verify that .gitignore excludes these personal inputs and outputs.
+3. Check the approved writing skills listed in README section 3 and the
+   local tools needed for static graphics, carousels and motion videos.
+   Report what is available and what is missing. Ask before installing
+   only the approved tools or skills that I need. Never install blocked
+   skills, use paid APIs or expose credentials.
+4. In every future content production task, automatically create Posts/
+   if missing and save the finished deliverables in a unique folder
+   Posts/<Post Title>/. Include the caption, metadata, final images,
+   carousel slides/PDF or video as applicable, and editable source.
+   Never overwrite an unrelated post or publish automatically.
+5. Tell me the setup status, the folders created, and where I should
+   add my own authorized visual references and assets. Confirm that the
+   original workflow and rule files are unchanged.
+
+Do not generate content or start a service during setup.
 ```
+
+The setup prompt is safe to run again: it creates only missing folders and checks existing tools. Even if you skip setup, each production brief automatically creates `Posts/` if necessary and saves finished deliverables in the title-named folder. You do not need to repeat the save instruction in every brief.
 
 For image-heavy posts, use an image-capable ChatGPT session if your coding agent lacks native image generation. Save the image into `Assets/`, then ask Codex or Claude Code to verify the image and complete the editable composition and review. For informative visuals, original SVG/HTML graphics are another option.
 
