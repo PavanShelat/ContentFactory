@@ -99,9 +99,55 @@ Claude Code session:
 
 If your client doesn't support these commands, use its plugin UI or the source README; don't install unreviewed substitutes. Only use listed editorial/story methods, not unrelated agents or workflow managers. The original environment used LinkedIn skills 1.1.32 and creative-writing skills 0.11.5; upstream versions and selectors can change. This repo does not bundle or pin those third-party plugin builds, so exact plugin behavior is not guaranteed across versions. See [integration routing](rules/integrations.md) for public-source research/LinkedIn agent methods that are already represented locally, and the fallback if an upstream skill is missing. No ScrapeCreators API subscription needed.
 
-## 4. Add optional personal material
+## 4. Personalize your workflow after cloning
 
-Create `Reference/` for design inspiration, `Assets/` for your own licensed images, characters, marks or fonts, and `Posts/` for output. They are ignored by Git. Only use material you are authorized to use; do not include private third-party material in a pull request. The repo contains no previously generated posts, test assets or private brand identity.
+The approved ContentFactory production rules, storytelling frameworks, design themes, typography and infographic techniques are already in `rules/`. You do **not** need to write new rules, recreate a Creative Studio Space, or manually invoke every skill.
+
+To get results that match your own creative style, add your own material before generating content:
+
+| Local folder | What to add | How ContentFactory uses it |
+|---|---|---|
+| `Reference/` | A curated collection of posts, carousels, screenshots or design PDFs you like. Include different layouts, fonts, typography treatments, palettes and infographic styles. | Studies visual direction, composition and hierarchy; not a source of captions or facts. Does not copy another creator's work exactly. |
+| `Assets/` | Original or licensed images, characters/mascots in different poses and expressions, illustrations, icons, fonts and brand marks. | Incorporates appropriate assets into posts, carousels and motion graphics while preserving originals. |
+| `Posts/` | Leave empty initially; the agent creates a new title-named folder for each production brief. | Stores final exports, captions, metadata, source files and relevant assets together. |
+
+Create these directories from the project root if they do not exist (or ask your agent to create them):
+
+PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force Reference, Assets, Posts
+```
+
+macOS/Linux:
+
+```sh
+mkdir -p Reference Assets Posts
+```
+
+These folders are excluded by `.gitignore`. Only use material you are authorized to use. The public repository intentionally contains no private assets, design references, test outputs or existing posts. References and assets improve personalization but are optional; the agent can create original illustrations and diagrams without them.
+
+### First-run readiness checklist
+
+- [ ] Open the cloned ContentFactory folder in Codex or Claude Code.
+- [ ] Confirm the agent reads `AGENTS.md` (via `CLAUDE.md` for Claude Code) and follows `workflow.md` and `rules/index.md`.
+- [ ] If you want the same third-party writing and video capabilities, review and install the approved skill integrations in section 3, then restart the agent. Don't install the excluded skills.
+- [ ] Set up only the local rendering tools needed for your desired format (section 2).
+- [ ] Add your own visual references and authorized assets if you want a consistent personal design style.
+- [ ] Give the agent a brief using section 5 and check that the deliverables appear under `Posts/<Post Title>/`.
+
+You can ask your coding agent to check the setup for you:
+
+```text
+Read AGENTS.md, workflow.md and rules/index.md. Check whether the approved
+writing and motion skills and relevant local rendering tools are available.
+Check Reference/ and Assets/ for my visual material. Report missing items,
+create the three local folders if needed, and ask before installing any
+dependencies or skills. Keep the included production workflow unchanged.
+Use only free local rendering and no paid external APIs.
+```
+
+For image-heavy posts, use an image-capable ChatGPT session if your coding agent lacks native image generation. Save the image into `Assets/`, then ask Codex or Claude Code to verify the image and complete the editable composition and review. For informative visuals, original SVG/HTML graphics are another option.
 
 ## 5. Give your first brief
 
